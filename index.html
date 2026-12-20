@@ -172,6 +172,7 @@ mark{background:linear-gradient(transparent 58%,#FFDDE6 58%);color:inherit;paddi
 .pet-wrap{position:absolute;z-index:4;width:clamp(70px,9vw,120px);animation:bob 5s ease-in-out infinite;transform-origin:50% 100%}
 .pet-wrap.slow{animation-duration:7s;animation-delay:-2s}
 .say{position:absolute;bottom:96%;left:60%;white-space:nowrap;padding:6px 12px;border-radius:14px 14px 14px 2px;background:#fff;border:1.5px solid #C5D5EE;font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.04em}
+.hero .p1{right:calc(max(18px,4vw) + clamp(70px,8vw,110px));bottom:3vh}
 .hero .p2{right:max(18px,4vw);bottom:3vh;width:clamp(60px,7.5vw,100px)}
 .peek-row{display:flex;justify-content:flex-end;gap:18px;padding-right:48px;margin-bottom:-1px;position:relative;z-index:2}
 .peek-row.left{justify-content:flex-start;padding-left:48px;padding-right:0}
@@ -217,6 +218,7 @@ mark{background:linear-gradient(transparent 58%,#FFDDE6 58%);color:inherit;paddi
   .pit{height:560px}
 }
 @media (max-width:640px){
+  .hero .p1{right:14px;bottom:1.5vh;width:64px}
   .hero .p2{display:none}
   .peek-row{padding-right:20px}
   .say{font-size:10px}
@@ -228,7 +230,7 @@ mark{background:linear-gradient(transparent 58%,#FFDDE6 58%);color:inherit;paddi
   .mock{transition:none}
 }
 
-
+/* --- Teal technical refresh --- */
 body{background:#EAF4F1}
 .nav{background:rgba(250,253,252,.88);border-color:rgba(16,44,43,.14);box-shadow:0 10px 35px rgba(16,44,43,.08)}
 .brand{font-family:var(--serif);font-weight:700;letter-spacing:-.06em}
@@ -282,7 +284,7 @@ mark{background:linear-gradient(transparent 60%,#BDE6D9 60%)}
 }
 
 
-
+/* Doraemon-inspired visual theme: sky blue, white, red and bell yellow */
 :root{
   --ink:#EAF7FF;
   --navy:#075AA8;
@@ -348,7 +350,7 @@ mark{background:linear-gradient(transparent 58%,#FFE58A 58%)}
 .pager button:hover{background:#DDF3FF}
 
 
-
+/* Final accessibility and contrast pass */
 :root{
   --navy:#064B86;
   --blue:#075AA8;
@@ -426,12 +428,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #B4233A;outline-offset:3p
 }
 
 
-
-
-.about-monogram{align-items:center;justify-content:center;background:linear-gradient(180deg,#BDE7FF,#EAF7FF)}
-.about-sa-mark{font-family:'Caveat',cursive;font-size:clamp(120px,18vw,220px);font-weight:700;line-height:1;color:#064B86;letter-spacing:-.09em;transform:rotate(-7deg);text-shadow:2px 3px 0 rgba(255,255,255,.7)}
-
-
+/* Personal SA monogram */
 .brand{
   display:inline-flex;
   align-items:center;
@@ -458,7 +455,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #B4233A;outline-offset:3p
 .skip-link:focus{top:12px}
 
 
-
+/* Production polish: responsive spacing and touch-friendly controls */
 @media (max-width:760px){
   .wrap{padding-left:20px;padding-right:20px}
   .nav{padding-left:16px;padding-right:16px}
@@ -476,14 +473,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #B4233A;outline-offset:3p
   .facts{grid-template-columns:1fr}
   .showcase{padding:22px}
 }
-
-
-
-.section-mascot{position:absolute;right:clamp(18px,4vw,52px);top:28px;width:clamp(42px,5vw,62px);height:auto;z-index:5;opacity:.94;pointer-events:none;filter:drop-shadow(0 4px 7px rgba(7,90,168,.13))}
-.section-mascot svg{display:block;width:100%;height:auto}
-.hero .section-mascot{top:auto;bottom:26px;right:clamp(20px,4vw,56px);width:clamp(48px,5.5vw,68px);z-index:4}
-.about,.why,.projects,.skills,.journey,.contact{position:relative}
-@media(max-width:700px){.section-mascot{width:42px;right:16px;top:18px}.hero .section-mascot{width:48px;bottom:16px;right:16px}}
 
 </style>
 </head>
@@ -513,11 +502,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #B4233A;outline-offset:3p
       <a class="btn" href="#projects"><span class="btn-ico" aria-hidden="true">→</span><span id="heroCtaText"></span></a>
     </div>
     <blockquote class="hero-quote" id="heroQuote"></blockquote>
+    <div class="pet-wrap p1" aria-hidden="true"><svg class="pet"><use href="#bluebot"/></svg></div>
     
   </section>
 
   <section class="why" id="why">
-    <div class="section-mascot" aria-hidden="true"><svg class="pet"><use href="#bluebot"/></svg></div>
     <div class="wrap">
       <p class="mono label reveal" id="whyLabel"></p>
       <div class="why-grid">
@@ -529,11 +518,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #B4233A;outline-offset:3p
   </section>
 
   <section class="about" id="about">
-    <div class="section-mascot" aria-hidden="true"><svg class="pet"><use href="#bluebot"/></svg></div>
     <div class="wrap about-grid">
-      <div class="photo-arch about-monogram reveal" aria-label="SA monogram">
-        <span class="about-sa-mark" aria-hidden="true">SA</span>
-      </div>
+      <div class="photo-arch reveal"><img class="photo" alt=""><div class="fallback" aria-hidden="true"><span class="init"></span></div></div>
       <div class="reveal">
         <p class="mono label-d" id="aboutLabel"></p>
         <h2 id="aboutTitle"></h2>
@@ -544,7 +530,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #B4233A;outline-offset:3p
   </section>
 
   <section class="projects" id="projects">
-    <div class="section-mascot" aria-hidden="true"><svg class="pet"><use href="#bluebot"/></svg></div>
     <div class="wrap">
       <div class="sec-head reveal">
         <div><p class="mono" id="projLabel"></p><h2 id="projTitle"></h2></div>
@@ -554,22 +539,22 @@ a:focus-visible,button:focus-visible{outline:3px solid #B4233A;outline-offset:3p
           <button id="next" aria-label="Next project">→</button>
         </div>
       </div>
+      <div class="peek-row" aria-hidden="true"><div class="peek"><svg><use href="#bluebot"/></svg></div></div>
       <div class="showcase reveal" id="showcase"></div>
     </div>
   </section>
 
   <section class="skills" id="skills">
-    <div class="section-mascot" aria-hidden="true"><svg class="pet"><use href="#bluebot"/></svg></div>
     <div class="wrap">
       <div class="sec-head reveal"><div><p class="mono" id="skillLabel"></p><h2 id="skillTitle"></h2></div></div>
       <p class="legend reveal"><span><i class="u"></i><b id="legU" style="font-weight:500"></b></span><span><i class="l"></i><b id="legL" style="font-weight:500"></b></span></p>
+      <div class="peek-row left" aria-hidden="true"><div class="peek"><svg><use href="#bluebot"/></svg></div></div>
       <div class="pit reveal" id="pit" role="group" aria-label="Skill bubbles you can drag"></div>
       <p class="hint" id="skillHint"></p>
     </div>
   </section>
 
   <section class="journey" id="journey">
-    <div class="section-mascot" aria-hidden="true"><svg class="pet"><use href="#bluebot"/></svg></div>
     <div class="wrap">
       <div class="sec-head reveal"><div><p class="mono" id="jLabel"></p><h2 id="jTitle"></h2></div></div>
       <div class="timeline" id="timeline"></div>
@@ -577,12 +562,15 @@ a:focus-visible,button:focus-visible{outline:3px solid #B4233A;outline-offset:3p
   </section>
 
   <section class="contact" id="contact">
-    <div class="section-mascot" aria-hidden="true"><svg class="pet"><use href="#bluebot"/></svg></div>
     <div class="wrap">
       <p class="mono reveal" id="cLabel"></p>
       <h2 class="reveal" id="cTitle"></h2>
       <p class="sub reveal" id="cSub"></p>
       <div class="cta reveal" id="cCta"></div>
+      <div class="pets-row reveal" aria-hidden="true">
+        <div class="sit"><svg class="pet"><use href="#bluebot"/></svg><span class="say">let's talk!</span></div>
+        
+      </div>
       <div class="foot"><span id="footL"></span><span id="footR"></span></div>
     </div>
   </section>
