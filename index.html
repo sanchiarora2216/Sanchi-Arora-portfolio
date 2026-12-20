@@ -48,11 +48,8 @@ em{font-style:normal;color:var(--blue)}
 
 .hero{position:relative;min-height:100svh;overflow:hidden;background:radial-gradient(900px 620px at 50% 72%,rgba(160,196,255,.45),transparent 70%),radial-gradient(700px 500px at 88% 8%,rgba(255,255,255,.7),transparent 70%),linear-gradient(180deg,#F6FAFF,#E8F0FB 60%,#E3ECF9)}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(0deg,rgba(227,236,249,.9),transparent);z-index:2;pointer-events:none}
-.portrait{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:min(84vh,780px);display:flex;align-items:flex-end;justify-content:center;z-index:1;pointer-events:none}
-.portrait img{height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 30px 70px rgba(40,70,140,.22))}
 .fallback{display:none;align-items:center;justify-content:center;font-family:var(--serif);font-size:110px;color:var(--navy)}
 .no-photo .fallback{display:flex}
-.portrait .fallback{width:min(46vh,380px);height:80%;border-radius:999px 999px 0 0;background:linear-gradient(180deg,#CFE0FB,#8FB3F0);opacity:.85}
 .hero-copy{position:absolute;z-index:3;left:max(28px,5vw);bottom:11vh;max-width:min(580px,46vw)}
 .eyebrow,.label-d,.sec-head .mono,.t-when,.t-place,.contact .mono,.fc .mono,.facts .mono{color:var(--accent)}
 .eyebrow{margin-bottom:18px}
@@ -204,9 +201,7 @@ mark{background:linear-gradient(transparent 58%,#FFDDE6 58%);color:inherit;paddi
   .links{overflow-x:auto;scrollbar-width:none;width:100%}
   .links::-webkit-scrollbar{display:none}
   .links a{padding:9px 11px;font-size:12px;white-space:nowrap}
-  .portrait{height:40vh;bottom:auto;top:17vh}
-  .portrait .fallback{font-size:72px}
-  .hero-copy{left:24px;right:24px;bottom:5vh;max-width:none}
+    .hero-copy{left:24px;right:24px;bottom:5vh;max-width:none}
   .fc:nth-child(1){left:5%!important;top:15%!important}
   .fc:nth-child(2){left:auto!important;right:5%!important;top:21%!important}
   .fc-in{min-width:0;padding:10px 14px}
@@ -229,60 +224,6 @@ mark{background:linear-gradient(transparent 58%,#FFDDE6 58%);color:inherit;paddi
   .fc-in,.pet-wrap{animation:none}
   .mock{transition:none}
 }
-
-/* --- Teal technical refresh --- */
-body{background:#EAF4F1}
-.nav{background:rgba(250,253,252,.88);border-color:rgba(16,44,43,.14);box-shadow:0 10px 35px rgba(16,44,43,.08)}
-.brand{font-family:var(--serif);font-weight:700;letter-spacing:-.06em}
-.brand i,em{color:#2B8C7E}
-.links a:hover,.links a.on{background:rgba(43,140,126,.12)}
-.hero{background:
-  radial-gradient(800px 560px at 72% 60%,rgba(88,174,157,.22),transparent 70%),
-  radial-gradient(650px 450px at 8% 10%,rgba(255,255,255,.85),transparent 70%),
-  linear-gradient(145deg,#F4F8F6 0%,#DCEBE6 58%,#C6DED6 100%)}
-.hero::after{background:linear-gradient(0deg,rgba(198,222,214,.92),transparent)}
-.hero h1,.about h2,.sec-head h2,.contact h2,.p-title,.t-title{letter-spacing:-.045em}
-.hero h1{max-width:680px}
-.eyebrow,.label-d,.sec-head .mono,.t-when,.t-place,.contact .mono,.fc .mono,.facts .mono{color:#167568}
-.fc-in{background:rgba(255,255,255,.78);border-color:rgba(22,117,104,.22);box-shadow:0 12px 30px rgba(16,44,43,.07)}
-.fc b{font-family:var(--mono);font-size:clamp(22px,2.5vw,32px);letter-spacing:-.06em;color:#102C2B}
-.why{background:linear-gradient(180deg,#C6DED6,#DCEBE6 58%,#EAF4F1)}
-.arch{background:linear-gradient(160deg,#153D39,#205B52);color:#F5FBF8;box-shadow:0 22px 60px rgba(16,44,43,.2)}
-.arch p{color:#D2E8E1}
-.arch .mono{color:#9AD6C7}
-.about{background:#FCFDFC}
-.photo-arch{background:linear-gradient(160deg,#D8EAE4,#B8D7CD);box-shadow:0 20px 50px rgba(16,44,43,.12)}
-mark{background:linear-gradient(transparent 60%,#BDE6D9 60%)}
-.projects,.skills{background:#F4F8F6}
-.showcase{background:linear-gradient(135deg,#102C2B,#174A43);box-shadow:0 24px 70px rgba(16,44,43,.13)}
-.showcase::before{background:radial-gradient(circle,rgba(91,190,165,.28),transparent 70%)}
-.p-tag{color:#A8DCCE}
-.p-status{border-color:rgba(168,220,206,.45);color:#C9F0E5}
-.p-tagline{color:#A8DCCE}
-.p-text{color:#D7E9E3}
-.chips li{border-color:rgba(168,220,206,.28);color:#D7E9E3}
-.p-link{color:#102C2B}
-.p-link.off{color:#C3DED5;border-color:rgba(195,222,213,.35)}
-.mock-bar{background:#E1EEE9;color:#3E5E57}
-.mock-bar i{background:#8AB9AA}
-.msg.u,.mic{background:#167568}
-.pit{background:linear-gradient(135deg,rgba(43,140,126,.07),rgba(16,44,43,.025));border-color:rgba(22,117,104,.35)}
-.bubble.use{background:#153D39}
-.bubble.learn{background:#C7E5DA;color:#123B35;border-color:rgba(16,44,43,.12)}
-.journey{background:#E4F0EB}
-.contact{background:radial-gradient(800px 520px at 50% 105%,rgba(116,190,169,.25),transparent 70%),#EAF4F1}
-.pill{background:#102C2B}
-.pill.ghost{border-color:rgba(16,44,43,.3)}
-.btn-ico{background:#102C2B}
-.say{border-color:#B8D7CD;color:#167568}
-@media(max-width:700px){
-  .hero{min-height:92svh}
-  .hero-copy{bottom:7vh}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important}
-}
-
 
 /* Doraemon-inspired visual theme: sky blue, white, red and bell yellow */
 :root{
@@ -495,7 +436,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #B4233A;outline-offset:3p
 <main id="main-content" tabindex="-1">
   <section class="hero" id="hero">
     <div class="float-layer" id="floats" aria-hidden="true"></div>
-    <div class="portrait"><img class="photo" alt=""><div class="fallback" aria-hidden="true"><span class="init"></span></div></div>
     <div class="hero-copy">
       <p class="mono eyebrow" id="heroEyebrow"></p>
       <h1 id="heroTitle"></h1>
@@ -503,7 +443,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #B4233A;outline-offset:3p
     </div>
     <blockquote class="hero-quote" id="heroQuote"></blockquote>
     <div class="pet-wrap p1" aria-hidden="true"><svg class="pet"><use href="#bluebot"/></svg></div>
-    
   </section>
 
   <section class="why" id="why">
@@ -519,7 +458,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #B4233A;outline-offset:3p
 
   <section class="about" id="about">
     <div class="wrap about-grid">
-      <div class="photo-arch reveal"><img class="photo" alt=""><div class="fallback" aria-hidden="true"><span class="init"></span></div></div>
+      <div class="photo-arch no-photo reveal"><div class="fallback" aria-hidden="true"><span class="init"></span></div></div>
       <div class="reveal">
         <p class="mono label-d" id="aboutLabel"></p>
         <h2 id="aboutTitle"></h2>
