@@ -636,7 +636,7 @@ $('#whyLabel').textContent = C.why.label;
 const statHTML = s => `<div class="stat reveal"><div class="num" data-to="${s.to}" data-dec="${s.dec}" data-suf="${esc(s.suf)}">0${esc(s.suf)}</div><div class="lab">${esc(s.label)}</div></div>`;
 $('#statsL').innerHTML = C.why.stats.slice(0, 2).map(statHTML).join('');
 $('#statsR').innerHTML = C.why.stats.slice(2, 4).map(statHTML).join('');
-$('#arch').innerHTML = `<p class="mono">${esc(C.why.label)}</p><h3>${esc(C.why.title)}</h3><p>${esc(C.why.text)}</p><div class="sign">${esc(C.why.sign)}</div>`;
+$('#arch').innerHTML = `<p class="mono">${esc(C.why.label)}</p><h3>${esc(C.why.title)}</h3><p>${esc(C.why.text)}</p>${C.why.sign ? `<div class="sign">${esc(C.why.sign)}</div>` : ''}`;
 
 $('#aboutLabel').textContent = C.about.label;
 $('#aboutTitle').innerHTML = fmt(C.about.title);
