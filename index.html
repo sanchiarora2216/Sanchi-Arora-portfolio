@@ -536,7 +536,7 @@ const C = {
   why: {
     label: "● Why me",
     title: "Fundamentals first.",
-    text: "I bring an engineering mindset backed by real-world student and business experience, and I learn best by rolling up my sleeves and getting to work. High-pressure environments bring out my best, and I always aim for excellence. And, maybe I could answer why my profile is doraemon themed.",
+    text: "I approach challenges with an engineering mindset, drawing on experience in student coordination and business environments. I value practical learning, thoughtful problem-solving and continuous improvement. The Doraemon theme is intentional, too — there is a story behind it, if you are curious.",
     stats: [
       { to: 3.52, dec: 2, suf: "", label: "GPA at Kyoto University of Advanced Science" },
       { to: 100, dec: 0, suf: "%", label: "KUAS-E scholarship" },
@@ -547,7 +547,7 @@ const C = {
   about: {
     label: "● About me",
     title: "I'm Sanchi, an engineering student turning ==curiosity== into practical projects.",
-    text: "I study Mechanical and Electrical Systems Engineering at Kyoto University of Advanced Science, where I receive the KUAS-E 100% tuition scholarship. I have worked with Python, Java and MATLAB and have experience with HTML. I am currently developing my software skills and exploring applications of AI and robotics through coursework and personal projects.",
+    text: "I study Mechanical and Electrical Systems Engineering and have worked with Python, Java and MATLAB, alongside foundational experience in HTML. I am continuing to strengthen my software skills while exploring practical applications of AI and robotics through coursework and personal projects.",
     facts: [
       { k: "Studying", v: "B.E. in Mechanical and Electrical Systems Engineering" },
       { k: "Based in", v: "Japan" },
@@ -575,8 +575,15 @@ const C = {
     usingLabel: "Using",
     learningLabel: "Learning",
     hint: "Drag the bubbles around. Dark bubbles are tools I have used; light bubbles are areas I am learning.",
-    using: ["Python", "Java", "MATLAB", "HTML", "Command line", "Data analysis"],
-    learning: ["C", "FastAPI", "React", "TypeScript", "OpenAI API", "SQLite"]
+    using: [
+      "Python", "Java", "MATLAB", "HTML", "CSS", "JavaScript",
+      "Arduino", "Git / GitHub", "Linux / Ubuntu", "Command line",
+      "Sensor integration", "Electronics prototyping"
+    ],
+    learning: [
+      "C", "FastAPI", "React", "TypeScript", "OpenAI API", "SQLite",
+      "Computer vision", "Embedded systems", "API integration"
+    ]
   },
   journey: {
     label: "● Journey",
@@ -617,7 +624,7 @@ $$('img.photo').forEach(img => {
 $('#heroEyebrow').textContent = C.hero.eyebrow;
 $('#heroTitle').innerHTML = fmt(C.hero.title);
 $('#heroCtaText').textContent = C.hero.button;
-$('#heroQuote').innerHTML = `${esc(C.hero.quote)}<cite>${esc(C.name.split(' ')[0])}</cite>`;
+$('#heroQuote').textContent = C.hero.quote;
 const spots = [{ x: '7%', y: '26%', d: 18 }, { x: '73%', y: '21%', d: -22 }, { x: '80%', y: '47%', d: 14 }];
 $('#floats').innerHTML = C.hero.cards.slice(0, 3).map((c, i) =>
   `<div class="fc" data-d="${spots[i].d}" style="left:${spots[i].x};top:${spots[i].y}"><div class="fc-in"><span class="mono">${esc(c.k)}</span><b>${esc(c.v)}</b></div></div>`
@@ -711,7 +718,7 @@ $('#cCta').innerHTML =
   (C.contact.linkedin ? `<a class="pill ghost" href="${esc(C.contact.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : '') +
   (C.contact.github ? `<a class="pill ghost" href="${esc(C.contact.github)}" target="_blank" rel="noopener">GitHub</a>` : '');
 $('#footL').textContent = `© ${new Date().getFullYear()} ${C.name}`;
-$('#footR').textContent = 'Kyoto University of Advanced Science';
+$('#footR').textContent = 'Engineering · AI · Assistive Technology';
 
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
