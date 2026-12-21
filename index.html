@@ -410,6 +410,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #B4233A;outline-offset:3p
   .showcase{padding:22px}
 }
 
+.research{background:#fff;padding:110px 0}
+.research .mono{color:#07518F}
+.research-card{border:1px solid #8CBBD8;border-radius:26px;background:#F5FAFE;padding:34px}
+.research-card p{max-width:720px;margin:16px 0 0;color:#344F65}
 </style>
 </head>
 <body>
@@ -478,6 +482,22 @@ a:focus-visible,button:focus-visible{outline:3px solid #B4233A;outline-offset:3p
     </div>
   </section>
 
+  <section class="research" id="research">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="mono">● Current research</p>
+          <h2>Research <em>interests.</em></h2>
+        </div>
+      </div>
+      <article class="research-card reveal">
+        <h3 class="t-title">Reservoir Computing: Memory vs. Nonlinearity Trade-off</h3>
+        <p>I am currently exploring reservoir computing, focusing on the relationship between fading memory and nonlinear processing. I am looking into an open question: whether an optimal mathematical balance, often discussed in terms of the “edge of chaos”, can be identified for different types of real-world data, and whether a reservoir can dynamically adapt itself to maintain that balance.</p>
+        <p>I want to understand this problem better and eventually contribute to research on it.</p>
+      </article>
+    </div>
+  </section>
+
   <section class="skills" id="skills">
     <div class="wrap">
       <div class="sec-head reveal"><div><p class="mono" id="skillLabel"></p><h2 id="skillTitle"></h2></div></div>
@@ -518,6 +538,7 @@ const C = {
   nav: [
     { label: "About", href: "#about" },
     { label: "Projects", href: "#projects" },
+    { label: "Research", href: "#research" },
     { label: "Skills", href: "#skills" },
     { label: "Journey", href: "#journey" },
     { label: "Contact", href: "#contact" }
@@ -534,9 +555,9 @@ const C = {
     ]
   },
   why: {
-    label: "● Why me",
-    title: "Fundamentals first.",
-    text: "I approach challenges with an engineering mindset, drawing on experience in student coordination and business environments. I value practical learning, thoughtful problem-solving and continuous improvement. The Doraemon theme is intentional, too — there is a story behind it, if you are curious.",
+    label: "● Approach",
+    title: "How I work.",
+    text: "I approach challenges with an engineering mindset, drawing on experience in student coordination and business environments. I value practical learning, thoughtful problem-solving and continuous improvement. The Doraemon theme is intentional too, and I am happy to explain why.",
     stats: [
       { to: 3.52, dec: 2, suf: "", label: "GPA at Kyoto University of Advanced Science" },
       { to: 100, dec: 0, suf: "%", label: "KUAS-E scholarship" },
@@ -546,7 +567,7 @@ const C = {
   },
   about: {
     label: "● About me",
-    title: "I'm Sanchi, an engineering student turning ==curiosity== into practical projects.",
+    title: "I'm Sanchi, an engineering student who enjoys working on ==practical== projects.",
     text: "I study Mechanical and Electrical Systems Engineering and have worked with Python, Java and MATLAB, alongside foundational experience in HTML. I am continuing to strengthen my software skills while exploring practical applications of AI and robotics through coursework and personal projects.",
     facts: [
       { k: "Studying", v: "B.E. in Mechanical and Electrical Systems Engineering" },
@@ -562,7 +583,7 @@ const C = {
         tag: "Assistive AI · Wearable technology",
         status: "Concept / In development",
         title: "Iris",
-        tagline: "An AI assistive companion designed for people with visual impairments — with a future smart-glasses form factor.",
+        tagline: "An AI assistive companion designed for people with visual impairments, with smart glasses as a future form.",
         text: "Iris is an early-stage assistive technology concept intended to help people with visual impairments better understand their surroundings. The long-term vision is a lightweight smart-glasses system that uses a camera and AI to identify nearby objects and provide useful spoken descriptions, with optional audio or haptic cues. The project is being approached in stages: first developing the software foundations and interaction flow, then exploring camera-based perception, speech output and wearable hardware. Smart-glasses integration and these assistive features are future goals, not completed capabilities.",
         stack: ["Python", "Assistive technology", "Computer vision (planned)", "Object recognition (planned)", "Text-to-speech (planned)", "Smart-glasses integration (future)"],
         link: { label: "View on GitHub", href: "" }
@@ -587,18 +608,18 @@ const C = {
   },
   journey: {
     label: "● Journey",
-    title: "Where I've *been.*",
+    title: "My *experience.*",
     items: [
-      { when: "Nov 2025 – Present", title: "Personal Project", place: "Iris | Assistive AI for Future Smart Glasses", text: "Developing an early-stage concept for an AI-powered assistive wearable for people with visual impairments. The long-term direction is camera-based scene and object understanding with spoken descriptions through smart glasses; implementation is being explored in stages." },
-      { when: "Sep 2025 – Present", title: "B.E. in Mechanical and Electrical Systems Engineering", place: "Kyoto University of Advanced Science", text: "KUAS-E 100% scholarship. GPA 3.52." },
-      { when: "May – Sep 2025", title: "Intern", place: "Solvanta Associate Co.", text: "Gained exposure to business operations and customer relations." },
-      { when: "Apr – May 2025", title: "Associate Coordinator, JYEP (Intern)", place: "City Montessori School", text: "Helped coordinate student activities and supported communication between students and staff." },
-      { when: "2011 – 2025", title: "School", place: "City Montessori School", text: "Grade 12: 97.5%. Grade 10: 98.4%. Social media management, digital communication and content creation." }
+      { when: "Nov 2025 - Present", title: "Personal Project", place: "Iris | Assistive AI for Future Smart Glasses", text: "Developing an early-stage concept for an AI-powered assistive wearable for people with visual impairments. The long-term direction is camera-based scene and object understanding with spoken descriptions through smart glasses; implementation is being explored in stages." },
+      { when: "Sep 2025 - Present", title: "B.E. in Mechanical and Electrical Systems Engineering", place: "Kyoto University of Advanced Science", text: "KUAS-E 100% scholarship. GPA 3.52." },
+      { when: "May - Sep 2025", title: "Intern", place: "Solvanta Associate Co.", text: "Gained exposure to business operations and customer relations." },
+      { when: "Apr - May 2025", title: "Associate Coordinator, JYEP (Intern)", place: "City Montessori School", text: "Helped coordinate student activities and supported communication between students and staff." },
+      { when: "2011 - 2025", title: "School", place: "City Montessori School", text: "Grade 12: 97.5%. Grade 10: 98.4%. Social media management, digital communication and content creation." }
     ]
   },
   contact: {
     label: "● Contact",
-    title: "Let's build something *useful.*",
+    title: "Get in *touch.*",
     sub: "Open to technology and software internship opportunities.",
     email: "sanchiarora2216@gmail.com",
     linkedin: "https://www.linkedin.com/in/sanchi-arora-22198226a/",
