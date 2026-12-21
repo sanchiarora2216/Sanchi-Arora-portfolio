@@ -289,6 +289,21 @@ mark{background:none;color:var(--blue);padding:0}
 .pager button{color:var(--text);border-color:var(--line)}
 .pager button:hover{background:var(--panel)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* tech accents */
+:root{--grid:linear-gradient(rgba(11,99,206,.055) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(11,99,206,.055) 1px,transparent 1px) 0 0/32px 32px}
+.why,.skills,.contact{background:var(--grid),var(--bg)}
+.nav,.fc-in,.arch,.photo-arch,.showcase,.research-card,.pit,.mock,.btn,.pill,.p-link,.links a,.chips li,.p-status,.msg,.inputrow{border-radius:4px}
+.fc-in,.arch,.research-card,.showcase,.photo-arch{position:relative;border-top:2px solid var(--blue)}
+.arch::after,.research-card::after,.photo-arch::after{content:"";position:absolute;right:8px;bottom:8px;width:14px;height:14px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue)}
+.brand .sa-mark::before{content:"<"}
+.brand .sa-mark::after{content:"/>"}
+.stat .num,.fc b,.t-when{font-family:var(--mono)}
+.mock-bar span::after{content:" · preview"}
+.chips li{background:var(--bg2)}
+.t-item{position:relative;padding-left:24px}
+.t-item::before{content:"";position:absolute;left:0;top:-1px;bottom:0;width:1px;background:var(--line)}
+.t-item::after{content:"";position:absolute;left:-4px;top:44px;width:9px;height:9px;background:var(--blue)}
 </style>
 </head>
 <body>
@@ -354,7 +369,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <p class="mono">● Current research</p>
+          <p class="mono">// 04 research</p>
           <h2>Research <em>interests.</em></h2>
         </div>
       </div>
@@ -418,7 +433,7 @@ const C = {
     ]
   },
   why: {
-    label: "● Approach",
+    label: "// 01 approach",
     title: "How I work.",
     text: "I approach challenges with an engineering mindset, drawing on experience in student coordination and business environments. I value practical learning, thoughtful problem-solving and continuous improvement.",
     stats: [
@@ -429,7 +444,7 @@ const C = {
     ]
   },
   about: {
-    label: "● About me",
+    label: "// 02 about",
     title: "I'm Sanchi, an engineering student who enjoys working on ==practical== projects.",
     text: "I study Mechanical and Electrical Systems Engineering and have worked with Python, Java and MATLAB, alongside foundational experience in HTML. I am continuing to strengthen my software skills while exploring practical applications of AI and robotics through coursework and personal projects.",
     facts: [
@@ -439,7 +454,7 @@ const C = {
     ]
   },
   projects: {
-    label: "● Projects",
+    label: "// 03 projects",
     title: "Selected *work.*",
     items: [
       {
@@ -454,7 +469,7 @@ const C = {
     ]
   },
   skills: {
-    label: "● Skills",
+    label: "// 05 skills",
     title: "Tools I'm *working with.*",
     usingLabel: "Using",
     learningLabel: "Learning",
@@ -470,7 +485,7 @@ const C = {
     ]
   },
   journey: {
-    label: "● Journey",
+    label: "// 06 journey",
     title: "My *experience.*",
     items: [
       { when: "Nov 2025 - Present", title: "Personal Project", place: "Iris | Assistive AI for Future Smart Glasses", text: "Developing an early-stage concept for an AI-powered assistive wearable for people with visual impairments. The long-term direction is camera-based scene and object understanding with spoken descriptions through smart glasses; implementation is being explored in stages." },
@@ -481,7 +496,7 @@ const C = {
     ]
   },
   contact: {
-    label: "● Contact",
+    label: "// 07 contact",
     title: "Get in *touch.*",
     sub: "Open to technology and software internship opportunities.",
     email: "sanchiarora2216@gmail.com",
