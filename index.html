@@ -10,11 +10,11 @@
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sanchi Arora | Engineering, AI & Assistive Technology">
-<meta property="og:description" content="Explore Sanchi Arora’s engineering journey, projects, and interests in AI, robotics, and assistive technology.">
+<meta property="og:description" content="Engineering student at KUAS exploring AI, software, robotics, assistive technology and media literacy, with current research in AI agent reliability.">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#FFFFFF">
 
-<meta name="description" content="Engineering student at Kyoto University of Advanced Science exploring software, AI, robotics, and assistive technology. Explore Sanchi Arora’s projects, skills, and journey.">
+<meta name="description" content="Engineering student at Kyoto University of Advanced Science exploring software, AI, robotics and assistive technology, including research on AI agent reliability and financial technology.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -110,9 +110,9 @@ mark{background:linear-gradient(transparent 58%,#FFDDE6 58%);color:inherit;paddi
 .skills{padding:90px 0 130px}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
 .sec-head h2{font-size:clamp(36px,5vw,70px);line-height:1.04;margin:12px 0 0}
-.pager{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.1em}
-.pager button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(31,42,68,.25);background:transparent;color:var(--text);font-size:18px;cursor:pointer;transition:background .2s}
-.pager button:hover{background:#fff}
+.pager{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pager button{padding:9px 14px;min-height:42px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--text);font:600 13px var(--sans);cursor:pointer}
+.pager button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 .showcase{position:relative;border-radius:32px;background:linear-gradient(135deg,#27345A,#3A4A70);color:#fff;padding:56px;display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;overflow:hidden}
 .showcase::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(160,196,255,.4),transparent 70%)}
 .chat{display:flex;flex-direction:column;gap:10px;padding:22px}
@@ -129,6 +129,7 @@ mark{background:linear-gradient(transparent 58%,#FFDDE6 58%);color:inherit;paddi
 .p-text{color:#E1EBFA;max-width:440px;margin:0 0 24px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
 .chips li{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.22);color:#E6EFFC}
+.p-links{display:flex;flex-wrap:wrap;gap:10px}
 .p-link{gap:10px;padding:12px 22px;background:#fff;color:var(--navy);font-size:14px}
 .p-link.off{background:transparent;color:#DCE8FA;border:1px dashed rgba(255,255,255,.3);font-weight:500;box-shadow:none}
 .stage{position:relative;perspective:1200px}
@@ -232,6 +233,7 @@ mark{background:linear-gradient(transparent 58%,#FFDDE6 58%);color:inherit;paddi
 
 .research{padding:110px 0}
 .research-card{padding:34px}
+.research-card + .research-card{margin-top:24px}
 .research-card p{max-width:720px;margin:16px 0 0}
 
 /* tech theme */
@@ -286,8 +288,7 @@ mark{background:none;color:var(--blue);padding:0}
 .bubble.learn,.legend .l{background:#DCEBFC;color:var(--text);border:1px solid #9DBFE6}
 .pill{background:var(--blue);color:#FFFFFF}
 .pill.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-.pager button{color:var(--text);border-color:var(--line)}
-.pager button:hover{background:var(--panel)}
+.pager button:not([aria-pressed="true"]):hover{background:var(--bg2)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
 /* tech accents */
@@ -363,11 +364,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
     <div class="wrap">
       <div class="sec-head reveal">
         <div><p class="mono" id="projLabel"></p><h2 id="projTitle"></h2></div>
-        <div class="pager" id="pager" hidden>
-          <button id="prev" aria-label="Previous project">←</button>
-          <span id="count"></span>
-          <button id="next" aria-label="Next project">→</button>
-        </div>
+        <div class="pager" id="projectPicker" role="group" aria-label="Select a project"></div>
       </div>
       <div class="showcase reveal" id="showcase"></div>
     </div>
@@ -381,6 +378,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
           <h2>Research <em>interests.</em></h2>
         </div>
       </div>
+      <article class="research-card reveal">
+        <h3 class="t-title">Counterfactual auditing for AI agents</h3>
+        <p class="mono label-d">Current research direction</p>
+        <p>My research question is whether AI auditors can distinguish preventable decision errors from unavoidable uncertainty in financial fraud investigations. Rather than judging only the final outcome, I want to test matched scenarios where the evidence differs in when it became available and whether the agent actually accessed it.</p>
+        <p>My next steps are to design realistic fictional cases, evaluate language models on failure attribution and evidence citation, and investigate when incomplete records should lead an auditor to abstain from assigning blame.</p>
+      </article>
       <article class="research-card reveal">
         <h3 class="t-title">Reservoir Computing: Memory vs. Nonlinearity Trade-off</h3>
         <p>I am currently exploring reservoir computing, focusing on the relationship between fading memory and nonlinear processing. I am looking into an open question: whether an optimal mathematical balance, often discussed in terms of the “edge of chaos”, can be identified for different types of real-world data, and whether a reservoir can dynamically adapt itself to maintain that balance.</p>
@@ -431,7 +434,7 @@ const C = {
   ],
   hero: {
     eyebrow: "Hi, I'm Sanchi",
-    title: "Engineering student exploring *software, AI and engineering.*",
+    title: "Engineering student exploring *AI, software and robotics.*",
     button: "See my work",
     quote: "I enjoy learning how ideas can become useful tools.",
     cards: [
@@ -454,7 +457,7 @@ const C = {
   about: {
     label: "// 02 about",
     title: "I'm Sanchi, an engineering student who enjoys working on ==practical== projects.",
-    text: "I study Mechanical and Electrical Systems Engineering and have worked with Python, Java and MATLAB, alongside foundational experience in HTML. I am continuing to strengthen my software skills while exploring practical applications of AI and robotics through coursework and personal projects.",
+    text: "I study Mechanical and Electrical Systems Engineering and have worked with Python, Java and MATLAB, alongside foundational experience in HTML. I explore practical applications of AI, robotics and assistive technology through coursework and personal projects. My internship at Swastika Investmart introduced me to AI in financial management, and founding CyberSahyog deepened my interest in media literacy. I am currently exploring how to evaluate and audit AI agents' decisions.",
     facts: [
       { k: "Studying", v: "B.E. in Mechanical and Electrical Systems Engineering" },
       { k: "Based in", v: "Japan" },
@@ -466,13 +469,49 @@ const C = {
     title: "Selected *work.*",
     items: [
       {
+        tag: "AI evaluation · Financial technology",
+        status: "Research prototype",
+        title: "FraudTraceBench",
+        tagline: "Auditing AI decisions in financial fraud investigations.",
+        text: "An AI-assisted Python prototype for testing whether an AI auditor can distinguish ignored evidence, missed evidence, late disclosures and events that occur after a decision. The initial simulator contains 72 fictional cases, automated scoring and seven passing unit tests. Real model evaluation and expert validation are planned.",
+        stack: ["Python", "Agent evaluation", "Synthetic data", "Automated scoring", "Evidence provenance"],
+        preview: [
+          ["n", "Original decision: continue verification."],
+          ["u", "New record: disputed payment confirmed."],
+          ["n", "Audit question: was the record available and read before the decision?"]
+        ],
+        caption: "SIMULATED BENCHMARK CASE"
+      },
+      {
+        tag: "Media literacy · Digital literacy",
+        status: "Founder · 2023–2025",
+        title: "CyberSahyog",
+        tagline: "Promoted critical evaluation of information among young people.",
+        text: "I founded CyberSahyog to promote media literacy, responsible digital practices and critical thinking. The initiative focused on helping young people recognize misinformation and understand how information was presented and shared.",
+        stack: ["Media literacy", "Critical thinking", "Digital communication", "Public education"],
+        links: [
+          { label: "LinkedIn", href: "https://www.linkedin.com/company/cyber-sahyog/" },
+          { label: "Instagram", href: "https://www.instagram.com/cybersahyog/" }
+        ],
+        preview: [
+          ["n", "A claim is circulating online."],
+          ["u", "Who is the source, and what evidence supports it?"],
+          ["n", "Compare credible sources before sharing."]
+        ],
+        caption: "ILLUSTRATIVE MEDIA LITERACY EXAMPLE"
+      },
+      {
         tag: "Assistive AI · Wearable technology",
         status: "Concept / In development",
         title: "Iris",
         tagline: "An AI assistive companion designed for people with visual impairments, with smart glasses as a future form.",
         text: "Iris is an early-stage assistive technology concept intended to help people with visual impairments better understand their surroundings. The long-term vision is a lightweight smart-glasses system that uses a camera and AI to identify nearby objects and provide useful spoken descriptions, with optional audio or haptic cues. The project is being approached in stages: first developing the software foundations and interaction flow, then exploring camera-based perception, speech output and wearable hardware. Smart-glasses integration and these assistive features are future goals, not completed capabilities.",
         stack: ["Python", "Assistive technology", "Computer vision (planned)", "Object recognition (planned)", "Text-to-speech (planned)", "Smart-glasses integration (future)"],
-        link: { label: "View on GitHub", href: "" }
+        preview: [
+          ["u", "Describe the scene in front of me."],
+          ["n", "The future concept would identify nearby objects and describe the surroundings."]
+        ],
+        caption: "CONCEPT PREVIEW / NOT A LIVE TOOL"
       }
     ]
   },
@@ -489,7 +528,7 @@ const C = {
     ],
     learning: [
       "C", "FastAPI", "React", "TypeScript", "OpenAI API", "SQLite",
-      "Computer vision", "Embedded systems", "API integration"
+      "Computer vision", "Embedded systems", "API integration", "AI agent evaluation", "Benchmark design"
     ]
   },
   journey: {
@@ -500,13 +539,16 @@ const C = {
       { when: "Sep 2025 - Present", title: "B.E. in Mechanical and Electrical Systems Engineering", place: "Kyoto University of Advanced Science", text: "KUAS-E 100% scholarship. GPA 3.52." },
       { when: "May - Sep 2025", title: "Intern", place: "Solvanta Associate Co.", text: "Gained exposure to business operations and customer relations." },
       { when: "Apr - May 2025", title: "Associate Coordinator, JYEP (Intern)", place: "City Montessori School", text: "Helped coordinate student activities and supported communication between students and staff." },
-      { when: "2011 - 2025", title: "School", place: "City Montessori School", text: "Grade 12: 97.5%. Grade 10: 98.4%. Social media management, digital communication and content creation." }
+      { when: "Nov 2023 - Jul 2025", title: "Founder", place: "CyberSahyog", text: "Founded a media literacy initiative focused on critical thinking, misinformation and responsible digital practices." },
+      { when: "Apr - May 2024", title: "Intern", place: "Swastika Investmart Ltd.", text: "Researched opportunities for applying artificial intelligence to financial management." },
+      { when: "Mar - Apr 2024", title: "Java Programming Intern", place: "CodSoft", text: "Developed Java programming skills through internship tasks." },
+      { when: "2011 - 2025", title: "School", place: "City Montessori School", text: "Grade 12: 97.5%. Grade 10: 98.4%." }
     ]
   },
   contact: {
     label: "// 07 contact",
     title: "Get in *touch.*",
-    sub: "Open to technology and software internship opportunities.",
+    sub: "Open to research, technology, software and engineering internship opportunities.",
     email: "sanchiarora2216@gmail.com",
     linkedin: "https://www.linkedin.com/in/sanchi-arora-22198226a/",
     github: "https://github.com/sanchiarora2216"
@@ -560,12 +602,13 @@ $('#facts').innerHTML = C.about.facts.map(f => `<div><span class="mono">${esc(f.
 $('#projLabel').textContent = C.projects.label;
 $('#projTitle').innerHTML = fmt(C.projects.title);
 const items = C.projects.items;
-let cur = 0;
+const picker = $('#projectPicker');
+picker.innerHTML = items.map((p, i) => `<button type="button" data-project="${i}" aria-controls="showcase" aria-pressed="false">${esc(p.title)}</button>`).join('');
+const projectButtons = $$('button', picker);
+projectButtons.forEach((button, i) => button.onclick = () => showProject(i));
 function showProject(i) {
   const p = items[i];
-  const link = p.link?.href
-    ? `<a class="p-link" href="${esc(p.link.href)}" target="_blank" rel="noopener">${esc(p.link.label)} <span aria-hidden="true">↗</span></a>`
-    : `<span class="p-link off">GitHub link coming soon</span>`;
+  const links = (p.links || []).map(link => `<a class="p-link" href="${esc(link.href)}" target="_blank" rel="noopener">${esc(link.label)} <span aria-hidden="true">↗</span></a>`).join('');
   $('#showcase').innerHTML = `
     <div class="p-info">
       <div class="p-tag mono"><span>${esc(p.tag)}</span>${p.status ? `<span class="p-status">${esc(p.status)}</span>` : ''}</div>
@@ -573,21 +616,18 @@ function showProject(i) {
       <p class="p-tagline">${esc(p.tagline)}</p>
       <p class="p-text">${esc(p.text)}</p>
       <ul class="chips">${p.stack.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
-      ${link}
+      ${links ? `<div class="p-links">${links}</div>` : ''}
     </div>
     <div class="stage">
       <div class="mock" id="mock">
         <div class="mock-bar"><i></i><i></i><i></i><span>${esc(p.title)}</span></div>
         <div class="chat">
-          <div class="msg n">Hi, I'm Iris. How can I help today?</div>
-          <div class="msg u">Help me plan my study week.</div>
-          <div class="msg n">Sure. Tell me your deadlines and I'll draft a schedule.</div>
-          <div class="inputrow"><span>Ask Iris anything…</span><span class="mic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span></div>
+          ${p.preview.map(([type, text]) => `<div class="msg ${esc(type)}">${esc(text)}</div>`).join('')}
         </div>
       </div>
-      <p class="caption mono">EARLY-STAGE CONCEPT / UI DIRECTION</p>
+      <p class="caption mono">${esc(p.caption)}</p>
     </div>`;
-  $('#count').textContent = `${String(i + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+  projectButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(i === index)));
   if (!reduce && matchMedia('(min-width: 981px)').matches) {
     const stage = $('.stage'), mock = $('#mock');
     stage.addEventListener('pointermove', e => {
@@ -598,12 +638,7 @@ function showProject(i) {
     stage.addEventListener('pointerleave', () => mock.style.transform = '');
   }
 }
-showProject(cur);
-if (items.length > 1) {
-  $('#pager').hidden = false;
-  $('#prev').onclick = () => { cur = (cur - 1 + items.length) % items.length; showProject(cur); };
-  $('#next').onclick = () => { cur = (cur + 1) % items.length; showProject(cur); };
-}
+showProject(0);
 
 $('#skillLabel').textContent = C.skills.label;
 $('#skillTitle').innerHTML = fmt(C.skills.title);
